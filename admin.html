@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Reality Admin | News</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body {
+      background: #e5e7eb;
+    }
+    .admin-wrapper {
+      max-width: 900px;
+      margin: 80px auto 32px;
+      padding: 0 16px;
+    }
+    .admin-card {
+      background: #ffffff;
+      border-radius: 18px;
+      border: 1px solid #e5e7eb;
+      box-shadow: 0 18px 50px rgba(148, 163, 184, 0.35);
+      padding: 18px 18px 20px;
+    }
+    .admin-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 12px;
+    }
+    .admin-header h1 {
+      margin: 0;
+      font-size: 22px;
+    }
+    .admin-header span {
+      font-size: 13px;
+      color: #6b7280;
+    }
+    .admin-login {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .admin-input, .admin-textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 13px;
+      border-radius: 999px;
+      border: 1px solid #d1d5db;
+      padding: 8px 12px;
+      outline: none;
+    }
+    .admin-textarea {
+      border-radius: 12px;
+      resize: vertical;
+      min-height: 80px;
+    }
+    .admin-input::placeholder,
+    .admin-textarea::placeholder {
+      color: #9ca3af;
+    }
+    .admin-btn {
+      border-radius: 999px;
+      border: none;
+      font-size: 13px;
+      padding: 8px 14px;
+      cursor: pointer;
+      background: #2563eb;
+      color: #ffffff;
+      box-shadow: 0 12px 30px rgba(37, 99, 235, 0.35);
+      transition: transform .18s, box-shadow .18s, background .18s;
+    }
+    .admin-btn:hover {
+      background: #1d4ed8;
+      transform: translateY(-1px);
+    }
+    .admin-btn.secondary {
+      background: #ffffff;
+      color: #111827;
+      border: 1px solid #d1d5db;
+      box-shadow: none;
+    }
+    .admin-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.4fr);
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .admin-label {
+      font-size: 12px;
+      color: #6b7280;
+      margin-bottom: 4px;
+    }
+    .admin-actions {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .admin-news-list {
+      margin-top: 16px;
+      max-height: 280px;
+      overflow-y: auto;
+      border-top: 1px solid #e5e7eb;
+      padding-top: 10px;
+    }
+    .admin-news-item {
+      border-radius: 14px;
+      border: 1px solid #e5e7eb;
+      background: #f9fafb;
+      padding: 8px 10px;
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+    .admin-news-top {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 4px;
+      gap: 6px;
+    }
+    .admin-news-title {
+      font-weight: 500;
+    }
+    .admin-news-date {
+      font-size: 11px;
+      color: #6b7280;
+    }
+    .admin-news-body {
+      color: #6b7280;
+      margin-bottom: 4px;
+    }
+    .admin-news-buttons {
+      display: flex;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+    .admin-mini-btn {
+      border-radius: 999px;
+      border: 1px solid #d1d5db;
+      padding: 3px 8px;
+      font-size: 11px;
+      cursor: pointer;
+      background: #ffffff;
+    }
+    .admin-mini-btn.danger {
+      border-color: #ef4444;
+      color: #b91c1c;
+    }
+    .admin-error {
+      font-size: 12px;
+      color: #b91c1c;
+      margin-top: 6px;
+    }
+    .image-preview {
+      font-size: 11px;
+      color: #6b7280;
+      margin-top: 4px;
+    }
+    @media (max-width: 768px) {
+      .admin-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .admin-wrapper {
+        margin-top: 60px;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="admin-wrapper">
+  <div class="admin-card">
+    <div class="admin-header">
+      <div>
+        <h1>Reality Admin</h1>
+        <span>News control panel</span>
+      </div>
+      <span style="font-size:12px;color:#6b7280;">Storage: localStorage</span>
+    </div>
+
+    <div id="loginSection">
+      <p style="font-size:13px;color:#6b7280;margin:0 0 8px;">
+        Enter your admin password to manage news on the main site.
+      </p>
+      <div class="admin-login">
+        <input type="password" id="adminPassword" class="admin-input" placeholder="Admin password">
+        <button class="admin-btn" id="loginBtn">Log in</button>
+      </div>
+      <div class="admin-error" id="loginError" style="display:none;"></div>
+      <p style="font-size:11px;color:#9ca3af;margin-top:8px;">
+        You can change the password in <code>admin.js</code>.
+      </p>
+    </div>
+
+    <div id="panelSection" style="display:none;">
+      <div class="admin-grid">
+        <div>
+          <div class="admin-label">Title (EN)</div>
+          <input type="text" id="titleEn" class="admin-input" placeholder="Season 1 launch">
+
+          <div class="admin-label" style="margin-top:6px;">Title (RU)</div>
+          <input type="text" id="titleRu" class="admin-input" placeholder="Запуск первого сезона">
+
+          <div class="admin-label" style="margin-top:6px;">Date (YYYY-MM-DD)</div>
+          <input type="text" id="newsDate" class="admin-input" placeholder="2025-11-14">
+
+          <div class="admin-label" style="margin-top:6px;">Image URL (optional)</div>
+          <input type="text" id="imageUrl" class="admin-input" placeholder="https://.../image.jpg">
+          <div class="image-preview" id="imagePreview"></div>
+        </div>
+
+        <div>
+          <div class="admin-label">Body (EN)</div>
+          <textarea id="bodyEn" class="admin-textarea" placeholder="Reality opens its doors!"></textarea>
+
+          <div class="admin-label" style="margin-top:6px;">Body (RU)</div>
+          <textarea id="bodyRu" class="admin-textarea" placeholder="Reality открывает двери!"></textarea>
+        </div>
+      </div>
+
+      <div class="admin-actions">
+        <button class="admin-btn" id="saveNewsBtn">Save news</button>
+        <button class="admin-btn secondary" id="resetDefaultsBtn">Reset to default demo</button>
+        <span id="statusText" style="font-size:12px;color:#6b7280;"></span>
+      </div>
+
+      <div class="admin-news-list" id="adminNewsList"></div>
+    </div>
+  </div>
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>

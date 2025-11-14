@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reality | Rules</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="page-wrapper">
+  <header class="site-header">
+    <div class="site-header-inner">
+      <div class="logo-block">
+        <div class="logo-mark">R</div>
+        <div>
+          <div class="logo-text-main">Reality</div>
+          <div class="logo-text-sub"
+               data-lang-en="Minecraft server"
+               data-lang-ru="Minecraft сервер">
+            Minecraft server
+          </div>
+        </div>
+      </div>
+
+      <nav class="site-nav" id="siteNav">
+        <a href="index.html"
+           data-lang-en="Home"
+           data-lang-ru="Главная">Home</a>
+        <a href="info.html"
+           data-lang-en="Server info"
+           data-lang-ru="Информация">Server info</a>
+        <a href="rules.html" class="active"
+           data-lang-en="Rules"
+           data-lang-ru="Правила">Rules</a>
+        <a href="tutorials.html"
+           data-lang-en="Tutorials"
+           data-lang-ru="Туториалы">Tutorials</a>
+        <a href="socials.html"
+           data-lang-en="Socials"
+           data-lang-ru="Соцсети">Socials</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="lang-switch">
+          <button class="lang-btn active" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="ru">RU</button>
+        </div>
+        <button class="nav-toggle" id="navToggle">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+
+  <main class="site-main">
+    <h1 class="page-title"
+        data-lang-en="Rules"
+        data-lang-ru="Правила">
+      Rules
+    </h1>
+    <p class="page-subtitle"
+       data-lang-en="Basic rules to keep the server fair and comfortable."
+       data-lang-ru="Базовые правила, чтобы сервер оставался честным и комфортным.">
+      Basic rules to keep the server fair and comfortable.
+    </p>
+
+    <section class="card content-card">
+      <ol class="content-list">
+        <li data-lang-en="No cheats, hacked clients or macro abuse."
+            data-lang-ru="Запрещены читы, взломанные клиенты и макросы.">
+          No cheats, hacked clients or macro abuse.
+        </li>
+        <li data-lang-en="Respect other players and staff."
+            data-lang-ru="Уважай других игроков и администрацию.">
+          Respect other players and staff.
+        </li>
+        <li data-lang-en="No advertising other servers in chat."
+            data-lang-ru="Никакой рекламы других серверов в чате.">
+          No advertising other servers in chat.
+        </li>
+        <li data-lang-en="Do not abuse bugs, report them to admins."
+            data-lang-ru="Не абузь баги, сообщай о них администрации.">
+          Do not abuse bugs, report them to admins.
+        </li>
+        <li data-lang-en="Nicknames and skins must be adequate."
+            data-lang-ru="Ники и скины должны быть адекватными.">
+          Nicknames and skins must be adequate.
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      © <span id="yearSpan"></span> Reality.
+    </div>
+  </footer>
+</div>
+
+<script src="main.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const yearEl = document.getElementById("yearSpan");
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
+  });
+</script>
+</body>
+</html>

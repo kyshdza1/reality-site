@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reality | Minecraft Server</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="page-wrapper">
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="site-header-inner">
+      <div class="logo-block">
+        <div class="logo-mark">R</div>
+        <div>
+          <div class="logo-text-main">Reality</div>
+          <div class="logo-text-sub"
+               data-lang-en="Minecraft server"
+               data-lang-ru="Minecraft сервер">
+            Minecraft server
+          </div>
+        </div>
+      </div>
+
+      <nav class="site-nav" id="siteNav">
+        <a href="index.html" class="active"
+           data-lang-en="Home"
+           data-lang-ru="Главная">Home</a>
+        <a href="info.html"
+           data-lang-en="Server info"
+           data-lang-ru="Информация">Server info</a>
+        <a href="rules.html"
+           data-lang-en="Rules"
+           data-lang-ru="Правила">Rules</a>
+        <a href="tutorials.html"
+           data-lang-en="Tutorials"
+           data-lang-ru="Туториалы">Tutorials</a>
+        <a href="socials.html"
+           data-lang-en="Socials"
+           data-lang-ru="Соцсети">Socials</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="lang-switch">
+          <button class="lang-btn active" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="ru">RU</button>
+        </div>
+        <button class="nav-toggle" id="navToggle">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+
+  <!-- Main -->
+  <main class="site-main">
+    <section class="card hero-layout">
+      <div>
+        <div class="hero-heading">
+          <span data-lang-en="Welcome to"
+                data-lang-ru="Добро пожаловать на">
+            Welcome to
+          </span>
+          <h1>Reality</h1>
+          <p class="hero-text-main"
+             data-lang-en="A comfortable international Minecraft server with survival, events and friendly community."
+             data-lang-ru="Уютный международный Minecraft сервер с выживанием, ивентами и дружелюбным комьюнити.">
+            A comfortable international Minecraft server with survival, events and friendly community.
+          </p>
+        </div>
+
+        <div class="server-ip-block">
+          <span class="server-ip-label"
+                data-lang-en="Server IP:"
+                data-lang-ru="IP сервера:">
+            Server IP:
+          </span>
+          <!-- ЗАМЕНИ IP / ID СЮДА -->
+          <span class="server-ip-value" id="serverIp">play.reality-mc.net</span>
+          <button class="btn btn-primary" id="copyIpBtn"
+                  data-lang-en="Copy"
+                  data-lang-ru="Скопировать">
+            Copy
+          </button>
+        </div>
+
+        <div class="hero-meta">
+          <div class="hero-meta-item"
+               data-lang-en="Version 1.20+"
+               data-lang-ru="Версия 1.20+">
+            Version 1.20+
+          </div>
+          <div class="hero-meta-item"
+               data-lang-en="24/7 online"
+               data-lang-ru="Онлайн 24/7">
+            24/7 online
+          </div>
+          <div class="hero-meta-item"
+               data-lang-en="International players"
+               data-lang-ru="Игроки со всего мира">
+            International players
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-visual-card">
+          <div class="hero-visual-top">
+            <span data-lang-en="Current season"
+                  data-lang-ru="Текущий сезон">
+              Current season
+            </span>
+            <span>#1</span>
+          </div>
+          <div class="hero-visual-bottom"
+               data-lang-en="Build your base, trade, fight in arenas and join weekly events."
+               data-lang-ru="Строй базу, торгуй, сражайся на аренах и участвуй в еженедельных ивентах.">
+            Build your base, trade, fight in arenas and join weekly events.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- News -->
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-header-title"
+              data-lang-en="News"
+              data-lang-ru="Новости">
+            News
+          </h2>
+          <p class="section-header-subtitle"
+             data-lang-en="Fresh updates from Reality."
+             data-lang-ru="Свежие обновления Reality.">
+            Fresh updates from Reality.
+          </p>
+        </div>
+      </div>
+
+      <div class="news-list" id="newsList"></div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      © <span id="yearSpan"></span> Reality.
+    </div>
+  </footer>
+
+</div>
+
+<script src="main.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const yearEl = document.getElementById("yearSpan");
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
+  });
+</script>
+</body>
+</html>
